@@ -1,32 +1,42 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#090d12"><link rel="apple-touch-icon" href="icon-192.png">
 <title>ماشین حساب بالستیک ۲۷۰</title>
 <style>
-:root{--bg:#10140f;--card:#1b211a;--tx:#eef2ea;--mu:#9aa694;--ac:#f0a53a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,Tahoma,sans-serif}
-main{max-width:520px;margin:auto;padding:10px}
-.card,details{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px}
-h2,summary{font-size:16px;margin:0;font-weight:700;cursor:pointer}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-label{font-size:13px;color:var(--mu);display:block}
-input,select,button{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid #3a4537;background:#0c100b;color:var(--tx)}
-button{background:var(--ac);color:#201400;border:0;font-weight:700;margin-top:8px}
-#res{position:sticky;top:0;z-index:2;text-align:center;border:1px solid var(--ac)}
-.big{font-size:34px;font-weight:800;color:var(--ac);line-height:1.3}
-small,#msg,#cmsg{color:var(--mu);font-size:13px}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin-top:8px}td,th{padding:4px;border-bottom:1px solid #2e372c}
+:root{--bg:#090d12;--card:#121922;--line:#222d3a;--tx:#f1f5f9;--mu:#8b9bb0;--ac:#34d399;--ac2:#22d3ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 400px at 50% -100px,#123a36,transparent),var(--bg);color:var(--tx);font:15px/1.7 system-ui,Tahoma,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+header b{font-size:19px}header span{font-size:12px;color:var(--ac);border:1px solid #1f5d4a;border-radius:99px;padding:2px 12px}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+h2,summary{font-size:15px;margin:0;font-weight:700;cursor:pointer}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:end}
+label{font-size:12px;color:var(--mu);display:block}
+input,select{width:100%;font:600 16px system-ui,Tahoma,sans-serif;height:44px;padding:0 12px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:#0b1016;color:var(--tx);outline:0}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px #34d39933}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac);box-shadow:none;height:36px;direction:ltr}
+button{width:100%;font:700 15px system-ui,Tahoma,sans-serif;height:46px;border:0;border-radius:14px;background:linear-gradient(100deg,var(--ac),var(--ac2));color:#04201a;margin-top:10px}
+button:active{transform:scale(.98)}
+#res{position:sticky;top:8px;z-index:2;text-align:center;background:linear-gradient(160deg,#10302b,#111a24);border-color:#1f5d4a;box-shadow:0 12px 30px #0009}
+#res .g{gap:0}#res .g>div+div{border-right:1px solid #ffffff1a}
+.big{font-size:34px;font-weight:800;color:var(--ac);line-height:1.4}
+small,#msg,#cmsg{color:var(--mu);font-size:12px}#msg{margin-top:6px}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;margin-top:10px}th{color:var(--mu);font-weight:400}td,th{padding:8px 2px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#ffffff06}
 </style></head><body><main>
+<header><b>🎯 بالستیک نخجیر</b><span dir="ltr">.270</span></header>
 <div class="card" id="res"><div class="g" style="margin:0"><div><small>عمودی</small><div class="big" id="up">-</div></div><div><small>افقی</small><div class="big" id="side">-</div></div></div><small id="info"></small></div>
 
-<div class="card"><h2>شلیک</h2><div class="g">
+<div class="card"><h2>🏹 شلیک</h2><input id="slide" type="range" min="50" max="800" step="10" value="300" aria-label="فاصله"><div class="g">
 <label>فاصله مستقیم تا هدف (متر)<input id="dist" type="number" value="300"></label>
 <label>زاویه سربالا/سرپایین (درجه)<input id="angle" type="number" value="0"></label>
 <label>سرعت باد (متر بر ثانیه)<input id="wind" type="number" value="0"></label>
 <label>باد از کدام ساعت می‌آید؟<select id="clock"></select></label>
 </div></div>
 
-<div class="card"><h2>هوا و موقعیت</h2>
-<button id="gps">دریافت خودکار با GPS و اینترنت</button><div class="g"><label>یا نام نزدیک‌ترین شهر<input id="city" type="text"></label><button id="find">دریافت هوای شهر</button></div><div id="msg">بدون اینترنت، مقادیر را دستی وارد کنید.</div><div class="g">
+<div class="card"><h2>🌤️ هوا و موقعیت</h2>
+<button id="gps">📍 دریافت خودکار هوا و ارتفاع</button><div id="msg">بدون اینترنت، مقادیر را دستی وارد کنید.</div><div class="g">
 <label>عرض جغرافیایی<input id="lat" type="number"></label>
 <label>طول جغرافیایی<input id="lon" type="number"></label>
 <label>ارتفاع (متر)<input id="alt" type="number" value="1200"></label>
@@ -37,7 +47,7 @@ table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margi
 <label>باد آنلاین از جهت (درجه)<input id="wdir" type="number"></label>
 </div></div>
 
-<details><summary>مرمی، تفنگ و دوربین</summary><div class="g">
+<details><summary>🔧 مرمی، تفنگ و دوربین</summary><div class="g">
 <label>وزن مرمی (گرین)<input id="gr" type="number" value="130"></label>
 <label>سرعت دهانه (متر بر ثانیه)<input id="mv" type="number" value="920"></label>
 <label>ضریب بالستیک BC<input id="bc" type="number" value="0.43"></label>
@@ -49,17 +59,17 @@ table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margi
 <label>طول مرمی (میلی‌متر)<input id="len" type="number" value="31"></label>
 </div></details>
 
-<details><summary>شرایط روز صفر کردن</summary><div class="g">
+<details><summary>🧭 شرایط روز صفر کردن</summary><div class="g">
 <label>ارتفاع (متر)<input id="zalt" type="number" value="1200"></label>
 <label>دما (°C)<input id="ztemp" type="number" value="15"></label>
 <label>رطوبت (%)<input id="zrh" type="number" value="40"></label>
 </div></details>
 
-<details><summary>کالیبره کردن با شلیک واقعی</summary>
+<details><summary>✅ کالیبره کردن با شلیک واقعی</summary>
 <small>در فاصله ۳۰۰ متر یا بیشتر تیراندازی کنید. فاصله و هوای همان لحظه را بالا وارد کنید، سپس تعداد کلیک عمودی که واقعاً لازم شد را بنویسید. سرعت دهانه اصلاح می‌شود.</small>
 <div class="g"><label>کلیک واقعی رو به بالا<input id="real" type="number"></label><button id="cal">کالیبره</button></div><div id="cmsg"></div></details>
 
-<div class="card"><h2>جدول فاصله</h2><table><thead><tr><th>متر</th><th>عمودی</th><th>افقی</th><th>انرژی (ژول)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card"><h2>📋 جدول فاصله</h2><table><thead><tr><th>متر</th><th>عمودی</th><th>افقی</th><th>انرژی (ژول)</th></tr></thead><tbody id="tb"></tbody></table></div>
 </main>
 <script>
 /*CORE*/
@@ -126,16 +136,10 @@ async function weather(lat,lon,alt){
  }catch(e){$('msg').textContent='دریافت هوا ناموفق بود (اینترنت یا پیش‌نمایش برنامه). فایل را در Chrome باز کنید یا دستی وارد کنید.';}
  save();calc();}
 $('gps').onclick=()=>{
- const manual=err=>{const why=location.protocol!=='https:'?'فایل از آدرس https باز نشده':err&&err.code===1?'اجازه موقعیت داده نشده':err&&err.code===3?'GPS پاسخ نداد':'GPS در دسترس نیست';const a=num('lat'),o=num('lon');if(isFinite(a)&&isFinite(o))weather(a,o,null);else $('msg').textContent=why+'. نام شهر را بنویسید یا عرض و طول را دستی وارد کنید.';};
+ const manual=err=>{const why=location.protocol!=='https:'?'فایل از آدرس https باز نشده':err&&err.code===1?'اجازه موقعیت داده نشده':err&&err.code===3?'GPS پاسخ نداد':'GPS در دسترس نیست';const a=num('lat'),o=num('lon');if(isFinite(a)&&isFinite(o))weather(a,o,null);else $('msg').textContent=why+'. عرض و طول را دستی وارد کنید و دوباره بزنید.';};
  if(!navigator.geolocation)return manual();
  $('msg').textContent='در حال گرفتن موقعیت...';
  navigator.geolocation.getCurrentPosition(g=>{const c=g.coords;$('lat').value=c.latitude.toFixed(5);$('lon').value=c.longitude.toFixed(5);weather(c.latitude,c.longitude,c.altitude);},manual,{enableHighAccuracy:true,timeout:20000});};
-$('find').onclick=async()=>{const q=$('city').value.trim();if(!q)return;$('msg').textContent='در حال جستجو...';
- try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=fa&name='+encodeURIComponent(q));const x=(await r.json()).results;
-  if(!x){$('msg').textContent='شهر پیدا نشد. نام انگلیسی را امتحان کنید.';return;}
-  $('lat').value=x[0].latitude;$('lon').value=x[0].longitude;await weather(x[0].latitude,x[0].longitude,null);
-  $('msg').textContent+=' (هوای '+x[0].name+'؛ ارتفاع محل شلیک را بررسی کنید.)';
- }catch(e){$('msg').textContent='اتصال برقرار نشد. اگر در پیش‌نمایش برنامه هستید، فایل را در مرورگر باز کنید.';}};
 $('cal').onclick=()=>{
  const p=params(),n=num('real'),d=num('dist');
  if(!p||!isFinite(n)||!(d>=300)){$('cmsg').textContent='فاصله حداقل ۳۰۰ متر و تعداد کلیک را وارد کنید.';return;}
@@ -147,6 +151,8 @@ $('cal').onclick=()=>{
 const ids=[...document.querySelectorAll('input,select')].map(e=>e.id);
 function save(){try{localStorage.setItem('bal270',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}}
 try{const s=JSON.parse(localStorage.getItem('bal270')||'{}');for(const i of ids)if(i in s)$(i).value=s[i];}catch(e){}
-document.addEventListener('input',e=>{if(e.target.id==='alt')$('press').value='';if(e.target.id==='az'||e.target.id==='wdir')clockFromAz();save();calc();});
+document.addEventListener('input',e=>{if(e.target.id==='slide')$('dist').value=e.target.value;if(e.target.id==='dist')$('slide').value=e.target.value;if(e.target.id==='alt')$('press').value='';if(e.target.id==='az'||e.target.id==='wdir')clockFromAz();save();calc();});
+$('slide').value=$('dist').value;
 calc();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
