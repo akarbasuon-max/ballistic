@@ -1,76 +1,100 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#090d12"><link rel="apple-touch-icon" href="icon-192.png">
-<title>ماشین حساب بالستیک ۲۷۰</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0c0b"><link rel="apple-touch-icon" href="icon-192.png">
+<title>بالستیک نخجیر</title>
 <style>
-:root{--bg:#090d12;--card:#121922;--line:#222d3a;--tx:#f1f5f9;--mu:#8b9bb0;--ac:#34d399;--ac2:#22d3ee}
+:root{--bg:#0a0c0b;--card:#141816;--line:#262d29;--tx:#eef1ec;--mu:#87928a;--ac:#ff9f1c;--ok:#5ee0a0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(900px 400px at 50% -100px,#123a36,transparent),var(--bg);color:var(--tx);font:15px/1.7 system-ui,Tahoma,sans-serif;min-height:100vh}
-main{max-width:520px;margin:auto;padding:14px}
-header{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
-header b{font-size:19px}header span{font-size:12px;color:var(--ac);border:1px solid #1f5d4a;border-radius:99px;padding:2px 12px}
-.card,details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
-h2,summary{font-size:15px;margin:0;font-weight:700;cursor:pointer}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:end}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 system-ui,Tahoma,sans-serif}
+a{color:var(--ac);text-decoration:none}main{max-width:520px;margin:auto;padding:0 12px 96px}
+#res{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.hud{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;text-align:center;background:linear-gradient(180deg,#1b211d,#111412);border:1px solid var(--line);border-radius:20px;padding:10px 6px;box-shadow:0 10px 24px #000a}
+.big{font-size:36px;font-weight:800;line-height:1.15;color:var(--ac);font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--tx)}small,.mu{font-size:12px;color:var(--mu)}
+#info{display:flex;justify-content:space-around;gap:4px;margin-top:6px;font-size:12px;color:var(--mu);text-align:center}#info b{display:block;color:var(--tx);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+h2{font-size:14px;margin:0 0 10px;color:var(--mu)}
+.page{display:none}.page.on{display:block}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-bottom:8px}
 label{font-size:12px;color:var(--mu);display:block}
-input,select{width:100%;font:600 16px system-ui,Tahoma,sans-serif;height:44px;padding:0 12px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:#0b1016;color:var(--tx);outline:0}
-input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px #34d39933}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac);box-shadow:none;height:36px;direction:ltr}
-button{width:100%;font:700 15px system-ui,Tahoma,sans-serif;height:46px;border:0;border-radius:14px;background:linear-gradient(100deg,var(--ac),var(--ac2));color:#04201a;margin-top:10px}
-button:active{transform:scale(.98)}
-#res{position:sticky;top:8px;z-index:2;text-align:center;background:linear-gradient(160deg,#10302b,#111a24);border-color:#1f5d4a;box-shadow:0 12px 30px #0009}
-#res .g{gap:0}#res .g>div+div{border-right:1px solid #ffffff1a}
-.big{font-size:34px;font-weight:800;color:var(--ac);line-height:1.4}
-small,#msg,#cmsg{color:var(--mu);font-size:12px}#msg{margin-top:6px}
-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;margin-top:10px}th{color:var(--mu);font-weight:400}td,th{padding:8px 2px;border-bottom:1px solid var(--line)}
-tr:nth-child(even) td{background:#ffffff06}
+input,select{width:100%;font:600 16px system-ui,Tahoma,sans-serif;height:44px;padding:0 10px;margin-top:4px;border-radius:12px;border:1px solid var(--line);background:#0c0f0d;color:var(--tx);outline:0}
+input:focus,select:focus{border-color:var(--ac)}
+button{font:700 15px system-ui,Tahoma,sans-serif;min-height:44px;width:100%;border-radius:12px;border:1px solid var(--line);background:#1d231f;color:var(--tx)}
+button.pri{background:var(--ac);border:0;color:#1d1000}button:active{transform:scale(.97)}
+.range{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:stretch}
+.steps{display:flex;flex-direction:column;justify-content:space-between;gap:6px}.steps button{flex:1;direction:ltr}
+#wheelBox{position:relative;height:250px;background:#0c0f0d;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#wheel{overscroll-behavior:contain;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}#wheel::-webkit-scrollbar{display:none}
+#wheel div{height:50px;line-height:50px;text-align:center;scroll-snap-align:center;font-size:22px;color:#5d675f;font-variant-numeric:tabular-nums}
+#wheel div.sel{color:var(--ac);font-size:34px;font-weight:800}
+#wheel i{display:block;height:100px}
+#wheelBox:after{content:'';position:absolute;inset:100px 8px auto;height:50px;border-block:2px solid #ff9f1c66;pointer-events:none}
+#dist{text-align:center;margin-top:10px}
+#dial{display:block;width:100%;max-width:290px;margin:auto;touch-action:pan-y;direction:ltr;user-select:none}.flow path{stroke-dasharray:5 5;animation:fl .7s linear infinite}@keyframes fl{to{stroke-dashoffset:10}}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.num{font-size:44px;font-weight:800;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.warn{font-size:12px;color:#ffd9a3;background:#2a1d0a;border:1px solid #5a3d10;border-radius:10px;padding:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}th{color:var(--mu);font-weight:400}td,th{padding:8px 2px;border-bottom:1px solid var(--line)}
+nav{position:fixed;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(7,1fr);background:#101311;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{padding:0;border:0;background:none;color:var(--mu);font-size:11px;line-height:1.5}nav button span{display:block;font-size:20px}nav button.on{color:var(--ac);background:#ff9f1c14}
 </style></head><body><main>
-<header><b>🎯 بالستیک نخجیر</b><span dir="ltr">.270</span></header>
-<div class="card" id="res"><div class="g" style="margin:0"><div><small>عمودی</small><div class="big" id="up">-</div></div><div><small>افقی</small><div class="big" id="side">-</div></div></div><small id="info"></small></div>
+<div id="res"><div class="hud">
+<div><small>عمودی</small><div class="big" id="up">-</div><div class="sub" id="upd"></div></div>
+<svg id="ret" viewBox="-50 -50 100 100" width="92" height="92"></svg>
+<div><small>افقی</small><div class="big" id="side">-</div><div class="sub" id="sided"></div></div></div>
+<div id="info"></div></div>
 
-<div class="card"><h2>🏹 شلیک</h2><input id="slide" type="range" min="50" max="800" step="10" value="300" aria-label="فاصله"><div class="g">
-<label>فاصله مستقیم تا هدف (متر)<input id="dist" type="number" value="300"></label>
-<label>زاویه سربالا/سرپایین (درجه)<input id="angle" type="number" value="0"></label>
-<label>سرعت باد (متر بر ثانیه)<input id="wind" type="number" value="0"></label>
-<label>باد از کدام ساعت می‌آید؟<select id="clock"></select></label>
-</div></div>
+<section class="page on" id="p-shot">
+<div class="card"><h2>فاصله تا هدف (<span data-u="dist"></span>)</h2>
+<div class="range"><div class="steps"><button data-step="100">+100</button><button data-step="10">+10</button><button data-step="1">+1</button></div>
+<div id="wheelBox"><div id="wheel"></div></div>
+<div class="steps"><button data-step="-100">−100</button><button data-step="-10">−10</button><button data-step="-1">−1</button></div></div>
+<input id="dist" type="number" inputmode="numeric" aria-label="فاصله دقیق"></div>
+<div class="card"><h2>باد: نقطه نارنجی را بکشید یا روی حلقه بزنید</h2>
+<svg id="dial" viewBox="-130 -130 260 260"></svg>
+<div class="mu" id="wtxt" style="text-align:center"></div>
+<div class="quick"><button data-wd="0">روبرو</button><button data-wd="90">راست</button><button data-wd="180">پشت</button><button data-wd="270">چپ</button></div>
+<div class="g" style="margin:10px 0 0"><label>سرعت باد (<span data-u="wind"></span>)<input id="wind" type="number"></label><label>زاویه باد (درجه)<input id="clock" type="number"></label></div></div>
+</section>
 
-<div class="card"><h2>🌤️ هوا و موقعیت</h2>
-<button id="gps">📍 دریافت خودکار هوا و ارتفاع</button><div id="msg">بدون اینترنت، مقادیر را دستی وارد کنید.</div><div class="g">
-<label>عرض جغرافیایی<input id="lat" type="number"></label>
-<label>طول جغرافیایی<input id="lon" type="number"></label>
-<label>ارتفاع (متر)<input id="alt" type="number" value="1200"></label>
-<label>دما (°C)<input id="temp" type="number" value="15"></label>
-<label>رطوبت (%)<input id="rh" type="number" value="40"></label>
-<label>فشار محلی hPa (خالی = از ارتفاع)<input id="press" type="number"></label>
-<label>جهت شلیک، درجه از شمال (اختیاری)<input id="az" type="number"></label>
-<label>باد آنلاین از جهت (درجه)<input id="wdir" type="number"></label>
-</div></div>
+<section class="page" id="p-angle"><div class="card"><h2>زاویه لوله</h2>
+<div class="warn">⚠️ پیش از گذاشتن گوشی روی تفنگ، فشنگ را از خزانه و جان‌لوله خارج کنید و گلنگدن را باز بگذارید. لوله را سمت کسی نگیرید.</div>
+<div class="num" id="live">--°</div>
+<button class="pri" id="sensor">فعال کردن سنسور</button>
+<div class="g" style="margin-top:8px"><button id="lock">📌 ثبت زاویه</button><button id="tare">صفر کردن روی سطح تراز</button></div>
+<small>گوشی را طوری روی لوله بگذارید که صفحه رو به بالا و سر گوشی سمت دهانه باشد. سربالا مثبت و سرپایین منفی است.</small>
+<label style="margin-top:10px">زاویه ثبت‌شده (درجه)<input id="angle" type="number"></label></div></section>
 
-<details><summary>🔧 مرمی، تفنگ و دوربین</summary><div class="g">
-<label>وزن مرمی (گرین)<input id="gr" type="number" value="130"></label>
-<label>سرعت دهانه (متر بر ثانیه)<input id="mv" type="number" value="920"></label>
-<label>ضریب بالستیک BC<input id="bc" type="number" value="0.43"></label>
-<label>مدل BC<select id="model"><option>G1</option><option>G7</option></select></label>
-<label>ارتفاع دوربین از محور لوله (سانت)<input id="sight" type="number" value="5"></label>
-<label>فاصله صفر (متر)<input id="zero" type="number" value="100"></label>
-<label>کلیک دوربین<select id="click"><option value="0.1">0.1 MRAD</option><option value="0.0727221">1/4 MOA</option></select></label>
-<label>گام خان (اینچ، 0 = بدون)<input id="twist" type="number" value="10"></label>
-<label>طول مرمی (میلی‌متر)<input id="len" type="number" value="31"></label>
-</div></details>
+<section class="page" id="p-wx"><div class="card"><h2>هوا و موقعیت</h2>
+<button class="pri" id="gps">📍 دریافت خودکار</button><div class="mu" id="msg"></div>
+<div class="g"><label>ارتفاع (<span data-u="alt"></span>)<input id="alt" type="number"></label><label>دما (<span data-u="temp"></span>)<input id="temp" type="number"></label></div>
+<div class="g"><label>رطوبت (%)<input id="rh" type="number"></label><label>فشار (<span data-u="press"></span>، خالی=خودکار)<input id="press" type="number"></label></div>
+<div class="g"><label>عرض جغرافیایی<input id="lat" type="number"></label><label>طول جغرافیایی<input id="lon" type="number"></label></div>
+<div class="g"><label>جهت شلیک از شمال (درجه)<input id="az" type="number"></label><label>باد آنلاین از (درجه)<input id="wdir" type="number"></label></div></div></section>
 
-<details><summary>🧭 شرایط روز صفر کردن</summary><div class="g">
-<label>ارتفاع (متر)<input id="zalt" type="number" value="1200"></label>
-<label>دما (°C)<input id="ztemp" type="number" value="15"></label>
-<label>رطوبت (%)<input id="zrh" type="number" value="40"></label>
-</div></details>
+<section class="page" id="p-table"><div class="card"><h2>جدول فاصله</h2><table><thead><tr><th>فاصله</th><th>عمودی</th><th>افقی</th><th>انرژی</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 
-<details><summary>✅ کالیبره کردن با شلیک واقعی</summary>
-<small>در فاصله ۳۰۰ متر یا بیشتر تیراندازی کنید. فاصله و هوای همان لحظه را بالا وارد کنید، سپس تعداد کلیک عمودی که واقعاً لازم شد را بنویسید. سرعت دهانه اصلاح می‌شود.</small>
-<div class="g"><label>کلیک واقعی رو به بالا<input id="real" type="number"></label><button id="cal">کالیبره</button></div><div id="cmsg"></div></details>
-
-<div class="card"><h2>📋 جدول فاصله</h2><table><thead><tr><th>متر</th><th>عمودی</th><th>افقی</th><th>انرژی (ژول)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<section class="page" id="p-set">
+<div class="card"><h2>واحدها</h2><div class="g" id="units"></div></div>
+</section>
+<section class="page" id="p-gun">
+<div class="card"><h2>کالیبر</h2><select id="cal_sel"><option value="270">.270 Winchester</option><option value="3006">.30-06 Springfield</option><option value="308">.308 Winchester</option><option value="857">8×57 JS Mauser</option></select><small>هر کالیبر تنظیمات جداگانه دارد. اعداد پیش‌فرض تقریبی‌اند؛ مشخصات فشنگ خودتان را وارد کنید.</small></div>
+<div class="card"><h2>مرمی، تفنگ و دوربین</h2>
+<div class="g"><label>وزن مرمی (<span data-u="weight"></span>)<input id="gr" type="number"></label><label>سرعت دهانه (<span data-u="vel"></span>)<input id="mv" type="number"></label></div>
+<div class="g"><label>ضریب BC<input id="bc" type="number"></label><label>مدل<select id="model"><option>G1</option><option>G7</option></select></label></div>
+<div class="g"><label>ارتفاع دوربین (<span data-u="sight"></span>)<input id="sight" type="number"></label><label>فاصله صفر (<span data-u="dist"></span>)<input id="zero" type="number"></label></div>
+<div class="g"><label>گام خان (<span data-u="twist"></span>)<input id="twist" type="number"></label><label>طول مرمی (<span data-u="len"></span>)<input id="len" type="number"></label></div>
+<label>کلیک دوربین<select id="click"><option value="0.1">0.1 MRAD</option><option value="0.0727221">1/4 MOA</option></select></label></div>
+<div class="card"><h2>شرایط روز صفر کردن</h2><div class="g"><label>ارتفاع (<span data-u="alt"></span>)<input id="zalt" type="number"></label><label>دما (<span data-u="temp"></span>)<input id="ztemp" type="number"></label></div>
+<div class="g"><label>رطوبت (%)<input id="zrh" type="number"></label><button id="copyz">کپی از هوای فعلی</button></div></div>
+<div class="card"><h2>کالیبره با شلیک واقعی</h2><small>فاصله (حداقل ۳۰۰ متر) و هوای همان لحظه را وارد کنید، بعد کلیک عمودی لازم را بنویسید.</small>
+<div class="g"><label>کلیک واقعی رو به بالا<input id="real" type="number"></label><button id="cal">کالیبره</button></div><div class="mu" id="cmsg"></div></div>
+</section>
+<section class="page" id="p-about"><div class="card" style="text-align:center"><div style="font-size:42px">🎯</div><b style="font-size:19px">بالستیک نخجیر</b><div class="mu">ماشین‌حساب بالستیک</div></div>
+<div class="card"><h2>سازنده</h2><div>👤 <span>عباس کرباسیون</span></div><div>✉️ <a dir="ltr" href="mailto:A.karbasuon@gmail.com">A.karbasuon@gmail.com</a></div><div>📞 <a dir="ltr" href="tel:09161166602">09161166602</a></div></div>
+<div class="card mu">نتایج محاسباتی تقریبی‌اند. پیش از استفاده روی سیبل آزمایش کنید.</div></section>
 </main>
+<nav><button class="on" data-p="shot"><span>🎯</span>شلیک</button><button data-p="angle"><span>📐</span>زاویه</button><button data-p="wx"><span>🌤️</span>هوا</button><button data-p="table"><span>📋</span>جدول</button><button data-p="gun"><span>🔫</span>تفنگ</button><button data-p="set"><span>⚙️</span>تنظیمات</button><button data-p="about"><span>ℹ️</span>درباره</button></nav>
 <script>
 /*CORE*/
 const G1=[[0,.2629],[.05,.2558],[.1,.2487],[.15,.2413],[.2,.2344],[.25,.2278],[.3,.2214],[.35,.2155],[.4,.2104],[.45,.2061],[.5,.2032],[.55,.202],[.6,.2034],[.7,.2165],[.725,.223],[.75,.2313],[.775,.2417],[.8,.2546],[.825,.2706],[.85,.2901],[.875,.3136],[.9,.3415],[.925,.3734],[.95,.4084],[.975,.4448],[1,.4805],[1.025,.5136],[1.05,.5427],[1.075,.5677],[1.1,.5883],[1.125,.6053],[1.15,.6191],[1.2,.6393],[1.25,.6518],[1.3,.6589],[1.35,.6621],[1.4,.6625],[1.45,.6607],[1.5,.6573],[1.55,.6528],[1.6,.6474],[1.65,.6413],[1.7,.6347],[1.75,.628],[1.8,.621],[1.85,.6141],[1.9,.6072],[1.95,.6003],[2,.5934],[2.05,.5867],[2.1,.5804],[2.15,.5743],[2.2,.5685],[2.25,.563],[2.3,.5577],[2.35,.5527],[2.4,.5481],[2.45,.5438],[2.5,.5397],[2.6,.5325],[2.7,.5264],[2.8,.5211],[2.9,.5168],[3,.5133],[3.5,.505],[4,.5006]];
@@ -96,7 +120,7 @@ function fly(o,elev,dists){
  return out;}
 function zeroAngle(p){const o={...p,air:p.zeroAir,angle:0,wx:0,wz:0};let a=0;
  for(let i=0;i<8;i++){const r=fly(o,a,[p.zero])[0];if(!r)return NaN;a-=r.y/p.zero;}return a;}
-function spinDrift(p,t){if(!p.twist||!p.len)return 0;const d=0.277,l=p.len/25.4/d,tw=p.twist/d;
+function spinDrift(p,t){if(!p.twist||!p.len)return 0;const d=p.dia||0.277,l=p.len/25.4/d,tw=p.twist/d;
  let sg=30*p.gr/(tw*tw*d**3*l*(1+l*l))*Math.cbrt(p.mv*3.28084/2800)*(1.2250/p.air.rho);
  return 1.25*(sg+1.2)*Math.pow(t,1.83)*0.0254;}
 function solve(p,dists){const e=zeroAngle(p);
@@ -105,54 +129,115 @@ function solve(p,dists){const e=zeroAngle(p);
   return {...r,drift,upMil:up,rightMil:right,energy:0.5*p.gr*6.479891e-5*r.v*r.v,mach:r.v/p.air.c};});}
 /*ENDCORE*/
 
-const $=id=>document.getElementById(id),num=id=>parseFloat($(id).value);
-const hours=[12,1,2,3,4,5,6,7,8,9,10,11];
-$('clock').innerHTML=hours.map(h=>`<option value="${h%12*30}">ساعت ${h}${h==12?' (روبرو)':h==3?' (راست)':h==6?' (پشت)':h==9?' (چپ)':''}</option>`).join('');
-function params(){
- const alt=num('alt'),p=num('press')||isaP(alt),w=num('wind')||0,r=+$('clock').value*Math.PI/180;
- const o={mv:num('mv'),bc:num('bc'),model:$('model').value,gr:num('gr'),sight:num('sight')/100,zero:num('zero'),angle:num('angle')||0,twist:num('twist'),len:num('len'),
-  air:atmo(num('temp'),p,num('rh')),zeroAir:atmo(num('ztemp'),isaP(num('zalt')),num('zrh')),wx:-w*Math.cos(r),wz:-w*Math.sin(r)};
- if([o.mv,o.bc,o.gr,o.sight,o.zero,o.air.rho,o.zeroAir.rho].some(v=>!isFinite(v))||o.mv<=200||o.bc<=0||o.zero<=0)return null;
- return o;}
-function clicks(mil,pos,neg){const n=Math.round(mil/+$('click').value);return n===0?'0':`${Math.abs(n)} ${n>0?pos:neg}`;}
-function calc(){
- const p=params(),d=num('dist');
- const bad=()=>{$('up').textContent=$('side').textContent='-';$('info').textContent='مقادیر ناقص یا خارج از برد است';$('tb').innerHTML='';};
- if(!p||!(d>=10&&d<=1500))return bad();
- const r=solve(p,[d])[0];if(!r)return bad();
- $('up').textContent=clicks(r.upMil,'بالا','پایین');$('side').textContent=clicks(r.rightMil,'راست','چپ');
- $('info').textContent=`${d} متر | افت ${Math.round(-r.y*100)} سانت | سرعت ${Math.round(r.v)} متر/ثانیه | ${Math.round(r.energy)} ژول | ${r.t.toFixed(2)} ثانیه`+(r.mach<1.2?' | هشدار: نزدیک سرعت صوت، دقت کم':'');
- $('tb').innerHTML=solve(p,[100,150,200,250,300,350,400,450,500,550,600,700,800]).map(x=>`<tr><td>${x.d}</td><td>${clicks(x.upMil,'بالا','پایین')}</td><td>${clicks(x.rightMil,'راست','چپ')}</td><td>${Math.round(x.energy)}</td></tr>`).join('');
-}
-function clockFromAz(){const a=num('az'),w=num('wdir');if(isFinite(a)&&isFinite(w))$('clock').value=(Math.round((((w-a)%360)+360)%360/30)%12)*30;}
-async function weather(lat,lon,alt){
- $('msg').textContent='در حال دریافت هوا...';
+const $=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)];
+/* unit = [label, factor, offset]; shown = base*factor+offset */
+const U={dist:['فاصله',{m:['متر',1],yd:['یارد',1.0936133]}],wind:['سرعت باد',{ms:['متر/ثانیه',1],kmh:['کیلومتر/ساعت',3.6],mph:['مایل/ساعت',2.236936]}],
+temp:['دما',{c:['°C',1],f:['°F',1.8,32]}],alt:['ارتفاع',{m:['متر',1],ft:['فوت',3.28084]}],press:['فشار',{hpa:['hPa',1],mmhg:['mmHg',.750062],inhg:['inHg',.02953]}],
+vel:['سرعت مرمی',{ms:['متر/ثانیه',1],fps:['fps',3.28084]}],weight:['وزن مرمی',{gr:['گرین',1],g:['گرم',.06479891]}],sight:['ارتفاع دوربین',{cm:['سانت',1],mm:['میلی‌متر',10],in:['اینچ',.393701]}],
+twist:['گام خان',{in:['اینچ',1],mm:['میلی‌متر',25.4]}],len:['طول مرمی',{mm:['میلی‌متر',1],in:['اینچ',.0393701]}],drop:['افت',{cm:['سانت',1],in:['اینچ',.393701]}],energy:['انرژی',{j:['ژول',1],ftlb:['ft·lb',.737562]}]};
+const FU={dist:'dist',zero:'dist',wind:'wind',temp:'temp',ztemp:'temp',alt:'alt',zalt:'alt',press:'press',mv:'vel',gr:'weight',sight:'sight',twist:'twist',len:'len'};
+/* S holds base values: m, m/s, C, m, hPa, m/s, grain, cm, inch, mm */
+const S={dist:300,angle:0,wind:0,clock:90,lat:'',lon:'',alt:1200,temp:15,rh:40,press:'',az:'',wdir:'',gr:130,mv:920,bc:.43,model:'G1',sight:5,zero:100,click:'0.1',twist:10,len:31,zalt:1200,ztemp:15,zrh:40,real:''};
+const units={};for(const k in U)units[k]=Object.keys(U[k][1])[0];
+try{const o=JSON.parse(localStorage.getItem('bal270')||'{}');for(const k in S)if(k in o&&o[k]!=='')S[k]=typeof S[k]==='number'?+o[k]:o[k];Object.assign(units,o._u||{});}catch(e){}
+function save(){try{localStorage.setItem('bal270',JSON.stringify({...S,_u:units,_cal:cal,_p:prof}))}catch(e){}}
+const un=k=>U[k][1][units[k]],show=(k,v)=>v*un(k)[1]+(un(k)[2]||0),base=(k,v)=>(v-(un(k)[2]||0))/un(k)[1];
+const tidy=v=>v===''||!isFinite(v)?'':+(+v).toFixed(Math.abs(v)<10?3:1);
+function fill(except){for(const id in S){const e=$(id);if(!e||e===except)continue;e.value=FU[id]?(S[id]===''?'':tidy(show(FU[id],S[id]))):S[id];}
+ $$('[data-u]').forEach(e=>e.textContent=un(e.dataset.u)[0]);}
+$('units').innerHTML=Object.keys(U).map(k=>`<label>${U[k][0]}<select data-unit="${k}">${Object.entries(U[k][1]).map(([v,x])=>`<option value="${v}">${x[0]}</option>`).join('')}</select></label>`).join('');
+$$('[data-unit]').forEach(e=>{e.value=units[e.dataset.unit];e.onchange=()=>{units[e.dataset.unit]=e.value;save();fill();buildWheel();calc();};});
+
+/* calibre profiles */
+const PK=['gr','mv','bc','model','twist','len','sight','zero','click','zalt','ztemp','zrh'];
+const DEF={'270':{dia:.277,gr:130,mv:920,bc:.43,twist:10,len:31},'3006':{dia:.308,gr:180,mv:830,bc:.44,twist:10,len:32},'308':{dia:.308,gr:168,mv:810,bc:.45,twist:12,len:31},'857':{dia:.323,gr:196,mv:770,bc:.40,twist:9.45,len:32}};
+let cal='270',prof={};try{const o=JSON.parse(localStorage.getItem('bal270')||'{}');if(DEF[o._cal])cal=o._cal;prof=o._p||{};}catch(e){}
+const pick=()=>Object.fromEntries(PK.map(k=>[k,S[k]]));
+$('cal_sel').value=cal;
+$('cal_sel').onchange=e=>{prof[cal]=pick();const prev=pick();cal=e.target.value;const {dia,...d}=DEF[cal];Object.assign(S,prev,{model:'G1'},d,prof[cal]||{});S.real='';$('cmsg').textContent='';fill();save();calc();};
+
+/* wheel */
+const W=$('wheel');let lock=false,sel;
+const dMax=()=>units.dist==='m'?1200:1300;
+function buildWheel(){let h='<i></i>';for(let v=10;v<=dMax();v+=10)h+=`<div>${v}</div>`;W.innerHTML=h+'<i></i>';sel=null;syncWheel();}
+function mark(i){const d=W.querySelectorAll('div')[i];if(sel!==d){sel&&(sel.className='',sel.textContent=sel.dataset.v||sel.textContent);sel=d;if(d){d.dataset.v=(i+1)*10;d.className='sel';}}
+ if(d)d.textContent=Math.round(show('dist',S.dist));}
+function syncWheel(){const i=Math.max(0,Math.min(dMax()/10-1,Math.round(show('dist',S.dist)/10)-1));lock=true;W.scrollTop=i*50;mark(i);clearTimeout(syncWheel.t);syncWheel.t=setTimeout(()=>lock=false,250);}
+W.addEventListener('scroll',()=>{if(lock||!W.clientHeight)return;const i=Math.max(0,Math.min(dMax()/10-1,Math.round(W.scrollTop/50)));
+ if(sel!==W.querySelectorAll('div')[i]){S.dist=base('dist',(i+1)*10);mark(i);fill(W);save();calc();}});
+W.addEventListener('pointerdown',()=>lock=false);W.addEventListener('touchstart',()=>lock=false,{passive:true});
+$$('[data-step]').forEach(b=>b.onclick=()=>{const v=Math.max(10,Math.min(dMax(),Math.round(show('dist',S.dist))+ +b.dataset.step));S.dist=base('dist',v);fill();syncWheel();save();calc();});
+
+/* wind dial: 0 = from the target, 90 = from the right. Scrolling never changes it: only a tap or dragging the knob. */
+const D=$('dial');
+function buildDial(){let t='<defs><linearGradient id="br" x1="0" x2="1"><stop stop-color="#8a6a24"/><stop offset=".45" stop-color="#f3d27a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient><linearGradient id="cu" x1="0" x2="1"><stop stop-color="#8c4a26"/><stop offset=".45" stop-color="#f0a474"/><stop offset="1" stop-color="#8c4a26"/></linearGradient><radialGradient id="face"><stop stop-color="#1b231f"/><stop offset="1" stop-color="#0b0e0c"/></radialGradient></defs><circle r="104" fill="url(#face)" stroke="#2f3833"/><circle r="70" fill="none" stroke="#222a26" stroke-dasharray="1 5"/>';
+ for(let a=0;a<360;a+=5){const q=a%90===0,m=a%30===0;t+=`<line y1="-103" y2="${q?-91:m?-95:-99}" stroke="${q?'#cbd3cd':m?'#6c776f':'#343d37'}" stroke-width="${q?1.4:.8}" transform="rotate(${a})"/>`;}
+ t+='<g fill="#87928a" font-size="10" text-anchor="middle"><text y="-113">هدف</text><text x="117" y="3.5">90°</text><text y="120">180°</text><text x="-119" y="3.5">270°</text></g>';
+ t+='<path d="M0-48C5-40 7-30 7-19H-7C-7-30-5-40 0-48Z" fill="url(#cu)"/><path d="M-7-19H7V-8L9.5-2V42H-9.5V-2L-7-8Z" fill="url(#br)"/><rect x="-7.5" y="42" width="15" height="3" fill="#7a5c1e"/><rect x="-10.5" y="45" width="21" height="4" rx="1" fill="url(#br)"/>';
+ t+='<g id="arm"><g stroke="#ff9f1c" stroke-width="1.2" stroke-linecap="round" fill="none" class="flow"><path d="M0-84V-58"/><path d="M-10-80V-62" opacity=".5"/><path d="M10-80V-62" opacity=".5"/></g><path d="M0-52L-5-63L0-60L5-63Z" fill="#ff9f1c"/><circle cy="-104" r="11" fill="#ff9f1c" opacity=".2"/><circle cy="-104" r="6.5" fill="#ff9f1c" stroke="#fff" stroke-width="1.2"/><circle class="hit" cy="-104" r="24" fill="transparent"/></g>';
+ D.innerHTML=t;dial();}
+function dial(){if(!$('arm'))return;$('arm').setAttribute('transform',`rotate(${S.clock})`);const h=Math.round(S.clock/30)%12||12;$('wtxt').textContent=`باد از ساعت ${h} (${Math.round(S.clock)}°) می‌آید`;}
+function setWind(a){S.clock=((Math.round(a)%360)+360)%360;fill();dial();save();calc();}
+const polar=e=>{const r=D.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return [Math.atan2(x,-y)*180/Math.PI,Math.hypot(x,y)/r.width*260];};
+let held=false;
+D.addEventListener('touchstart',e=>{if(e.target.classList.contains('hit')){held=true;e.preventDefault();}},{passive:false});
+D.addEventListener('touchmove',e=>{if(held){e.preventDefault();setWind(polar(e.touches[0])[0]);}},{passive:false});
+D.addEventListener('mousedown',e=>{if(e.target.classList.contains('hit'))held=true;});addEventListener('mousemove',e=>{if(held)setWind(polar(e)[0]);});
+['touchend','touchcancel','mouseup'].forEach(n=>addEventListener(n,()=>held=false));
+D.addEventListener('click',e=>{const [a,r]=polar(e);if(r>55&&r<135)setWind(a);});
+$$('[data-wd]').forEach(b=>b.onclick=()=>setWind(+b.dataset.wd));
+
+/* inclinometer */
+let raw=null,off=0,f=null;const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+function motion(e){const a=e.accelerationIncludingGravity;if(!a||a.y==null)return;const s=ios?-1:1,v=Math.atan2(s*a.y,Math.hypot(a.x,a.z))*180/Math.PI;
+ f=f==null?v:f+(v-f)*.12;raw=f;$('live').textContent=(raw-off).toFixed(1)+'°';}
+$('sensor').onclick=async()=>{try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')throw 0;
+ addEventListener('devicemotion',motion);$('sensor').textContent='سنسور فعال است';setTimeout(()=>{if(raw==null)$('live').textContent='سنسور نیست';},1500);}catch(e){$('live').textContent='اجازه داده نشد';}};
+$('lock').onclick=()=>{if(raw==null){$('lock').textContent='اول سنسور را فعال کنید';return;}S.angle=+(raw-off).toFixed(1);fill();save();calc();navigator.vibrate&&navigator.vibrate(80);$('lock').textContent='✅ ثبت شد: '+S.angle+'°';};
+$('tare').onclick=()=>{if(raw!=null)off=raw;};
+
+/* calculation */
+function params(){const v={};for(const k of ['mv','bc','gr','sight','zero','twist','len','alt','temp','rh','zalt','ztemp','zrh','dist'])if(!isFinite(S[k])||S[k]==='')return null;
+ const r=S.clock*Math.PI/180,w=+S.wind||0,p=S.press===''?isaP(S.alt):S.press;
+ if(S.mv<=200||S.bc<=0||S.zero<=0)return null;
+ return {dia:DEF[cal].dia,mv:S.mv,bc:S.bc,model:S.model,gr:S.gr,sight:S.sight/100,zero:S.zero,angle:+S.angle||0,twist:S.twist,len:S.len,air:atmo(S.temp,p,S.rh),zeroAir:atmo(S.ztemp,isaP(S.zalt),S.zrh),wx:-w*Math.cos(r),wz:-w*Math.sin(r)};}
+const ck=m=>Math.round(m/+S.click);
+function reticle(r){let t='<circle r="46" fill="#080a09" stroke="#3a433d"/><path d="M-46 0H46M0-46V46" stroke="#5d675f"/>';
+ for(let i=-40;i<=40;i+=10)t+=`<path d="M${i}-2V2M-2 ${i}H2" stroke="#5d675f"/>`;
+ if(r){/* hold point: aim above and into the wind */const s=Math.max(5,Math.ceil(Math.max(Math.abs(r.upMil),Math.abs(r.rightMil))/5)*5),x=-r.rightMil/s*40,y=r.upMil/s*40;t+=`<circle cx="${x}" cy="${y}" r="4" fill="#ff9f1c"/>`;}
+ $('ret').innerHTML=t;}
+const txt=(n,a,b)=>n===0?'0':`${Math.abs(n)}<div class="sub">${n>0?a:b}</div>`;
+function calc(){const p=params(),r=p&&S.dist>=10&&S.dist<=1500?solve(p,[S.dist])[0]:null;reticle(r);
+ if(!r){$('up').textContent=$('side').textContent='-';$('upd').textContent=$('sided').textContent='';$('info').textContent='مقادیر ناقص یا خارج از برد است';$('tb').innerHTML='';return;}
+ $('up').innerHTML=txt(ck(r.upMil),'کلیک بالا','کلیک پایین');$('side').innerHTML=txt(ck(r.rightMil),'کلیک راست','کلیک چپ');
+ $('info').innerHTML=[['کالیبر','<bdi dir="ltr">'+$('cal_sel').selectedOptions[0].text.split(' ')[0]+'</bdi>'],['فاصله',Math.round(show('dist',S.dist))+' '+un('dist')[0]],['افت',Math.round(show('drop',-r.y*100))+' '+un('drop')[0]],['سرعت',Math.round(show('vel',r.v))+(units.vel==='ms'?' m/s':' fps')],['انرژی',Math.round(show('energy',r.energy))+' '+un('energy')[0]],['پرواز',r.t.toFixed(2)+' ث']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')+(r.mach<1.2?'<div>⚠️<b>دقت کم</b></div>':'');
+ clearTimeout(calc.t);calc.t=setTimeout(()=>{const ds=[];for(let d=100;d<=800;d+=50)ds.push(d);
+  const c=(m,a,b)=>{const n=ck(m);return n===0?'0':Math.abs(n)+' '+(n>0?a:b);};
+  $('tb').innerHTML=solve(p,ds.map(d=>base('dist',d))).map((x,i)=>`<tr><td>${ds[i]}</td><td>${c(x.upMil,'بالا','پایین')}</td><td>${c(x.rightMil,'راست','چپ')}</td><td>${Math.round(show('energy',x.energy))}</td></tr>`).join('');},200);}
+
+/* inputs */
+document.addEventListener('input',e=>{const id=e.target.id;if(!(id in S))return;const v=e.target.value;
+ if(typeof S[id]==='string'&&!['press'].includes(id))S[id]=v;else S[id]=v===''?'':FU[id]?base(FU[id],+v):+v;
+ if(id==='alt')S.press='';
+ if(id==='az'||id==='wdir')fromAz();
+ if(id==='clock')dial();if(id==='dist')syncWheel();if(id==='alt')fill(e.target);save();calc();});
+function fromAz(){if(S.az!==''&&S.wdir!=='')S.clock=((Math.round(S.wdir-S.az)%360)+360)%360;fill(document.activeElement);dial();}
+$('copyz').onclick=()=>{S.zalt=S.alt;S.ztemp=S.temp;S.zrh=S.rh;fill();save();calc();};
+async function weather(lat,lon,alt){$('msg').textContent='در حال دریافت هوا...';
  try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms`;
-  if(alt!=null)u+=`&elevation=${Math.round(alt)}`;
-  const res=await fetch(u);if(!res.ok)throw 0;const j=await res.json(),c=j.current;
-  $('alt').value=Math.round(alt??j.elevation);$('temp').value=c.temperature_2m;$('rh').value=c.relative_humidity_2m;$('press').value=c.surface_pressure;
-  $('wind').value=c.wind_speed_10m;$('wdir').value=c.wind_direction_10m;clockFromAz();
-  $('msg').textContent='دریافت شد. باد آنلاین تقریبی است؛ عدد بادسنج خودتان را جایگزین کنید.'+(isFinite(num('az'))?'':' جهت شلیک یا ساعت باد را هم تنظیم کنید.');
- }catch(e){$('msg').textContent='دریافت هوا ناموفق بود (اینترنت یا پیش‌نمایش برنامه). فایل را در Chrome باز کنید یا دستی وارد کنید.';}
- save();calc();}
-$('gps').onclick=()=>{
- const manual=err=>{const why=location.protocol!=='https:'?'فایل از آدرس https باز نشده':err&&err.code===1?'اجازه موقعیت داده نشده':err&&err.code===3?'GPS پاسخ نداد':'GPS در دسترس نیست';const a=num('lat'),o=num('lon');if(isFinite(a)&&isFinite(o))weather(a,o,null);else $('msg').textContent=why+'. عرض و طول را دستی وارد کنید و دوباره بزنید.';};
- if(!navigator.geolocation)return manual();
- $('msg').textContent='در حال گرفتن موقعیت...';
- navigator.geolocation.getCurrentPosition(g=>{const c=g.coords;$('lat').value=c.latitude.toFixed(5);$('lon').value=c.longitude.toFixed(5);weather(c.latitude,c.longitude,c.altitude);},manual,{enableHighAccuracy:true,timeout:20000});};
-$('cal').onclick=()=>{
- const p=params(),n=num('real'),d=num('dist');
- if(!p||!isFinite(n)||!(d>=300)){$('cmsg').textContent='فاصله حداقل ۳۰۰ متر و تعداد کلیک را وارد کنید.';return;}
- const target=n*+$('click').value;let lo=700,hi=1100;
- const f=v=>{const r=solve({...p,mv:v},[d])[0];return r?r.upMil:1e9;};
- if(f(lo)<target||f(hi)>target){$('cmsg').textContent='عدد با تنظیمات نمی‌خواند؛ BC، صفر و ارتفاع دوربین را بررسی کنید.';return;}
- for(let i=0;i<25;i++){const m=(lo+hi)/2;f(m)>target?lo=m:hi=m;}
- $('mv').value=Math.round(lo);$('cmsg').textContent=`سرعت دهانه اصلاح شد: ${Math.round(lo)} m/s`;save();calc();};
-const ids=[...document.querySelectorAll('input,select')].map(e=>e.id);
-function save(){try{localStorage.setItem('bal270',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('bal270')||'{}');for(const i of ids)if(i in s)$(i).value=s[i];}catch(e){}
-document.addEventListener('input',e=>{if(e.target.id==='slide')$('dist').value=e.target.value;if(e.target.id==='dist')$('slide').value=e.target.value;if(e.target.id==='alt')$('press').value='';if(e.target.id==='az'||e.target.id==='wdir')clockFromAz();save();calc();});
-$('slide').value=$('dist').value;
-calc();
+  if(alt!=null)u+=`&elevation=${Math.round(alt)}`;const res=await fetch(u);if(!res.ok)throw 0;const j=await res.json(),c=j.current;
+  Object.assign(S,{alt:Math.round(alt??j.elevation),temp:c.temperature_2m,rh:c.relative_humidity_2m,press:c.surface_pressure,wind:c.wind_speed_10m,wdir:String(c.wind_direction_10m)});
+  fromAz();fill();dial();save();calc();$('msg').textContent='دریافت شد. باد آنلاین تقریبی است؛ عدد بادسنج دقیق‌تر است.'+(S.az===''?' جهت باد را روی صفحه باد تنظیم کنید.':'');
+ }catch(e){$('msg').textContent='دریافت هوا ناموفق بود. اینترنت را بررسی کنید یا دستی وارد کنید.';}}
+$('gps').onclick=()=>{const manual=()=>{if(S.lat!==''&&S.lon!=='')weather(S.lat,S.lon,null);else $('msg').textContent='GPS در دسترس نیست. عرض و طول را وارد کنید و دوباره بزنید.';};
+ if(!navigator.geolocation)return manual();$('msg').textContent='در حال گرفتن موقعیت...';
+ navigator.geolocation.getCurrentPosition(g=>{const c=g.coords;S.lat=c.latitude.toFixed(5);S.lon=c.longitude.toFixed(5);fill();weather(c.latitude,c.longitude,c.altitude);},manual,{enableHighAccuracy:true,timeout:20000});};
+$('cal').onclick=()=>{const p=params(),n=parseFloat(S.real);if(!p||!isFinite(n)||S.dist<274){$('cmsg').textContent='فاصله حداقل ۳۰۰ متر و تعداد کلیک را وارد کنید.';return;}
+ const target=n*+S.click,g=v=>{const r=solve({...p,mv:v},[S.dist])[0];return r?r.upMil:1e9;};let lo=550,hi=1100;
+ if(g(lo)<target||g(hi)>target){$('cmsg').textContent='عدد با تنظیمات نمی‌خواند؛ BC، صفر و ارتفاع دوربین را بررسی کنید.';return;}
+ for(let i=0;i<25;i++){const m=(lo+hi)/2;g(m)>target?lo=m:hi=m;}
+ S.mv=Math.round(lo);fill();save();calc();$('cmsg').textContent='سرعت دهانه اصلاح شد: '+Math.round(show('vel',S.mv))+' '+un('vel')[0];};
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+b.dataset.p));scrollTo(0,0);if(b.dataset.p==='shot')syncWheel();});
+fill();buildWheel();buildDial();calc();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
